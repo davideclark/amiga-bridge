@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(C:/amiga-gcc/bin/m68k-amigaos-gcc:*)",
+      "Bash(ls:*)",
+      "Bash(PATH=\"/c/amiga-gcc/bin:$PATH\")",
+      "Bash(m68k-amigaos-gcc:*)",
+      "Bash(m68k-amigaos-strip:*)",
+      "Bash(ae --help:*)",
+      "Bash(ae /?:*)",
+      "Bash(where:*)",
+      "Bash(ae Help Copy)",
+      "Bash(ae Help MakeDir)",
+      "Bash(ae Copy \"C:\\\\Users\\\\david\\\\source\\\\repos\\\\amiga-dev\\\\claude-amiga\\\\bin\\\\claudedaemon\" \"Development:claude-daemon/claudedaemon\" /Y)",
+      "Bash(ae Copy \"C:\\\\Users\\\\david\\\\source\\\\repos\\\\amiga-dev\\\\claude-amiga\\\\bin\\\\claudedaemon\" \"Development:claude-daemon/claudedaemon\")",
+      "Bash(ae Copy \"C:\\\\Users\\\\david\\\\source\\\\repos\\\\amiga-dev\\\\claude-amiga\\\\bin\\\\showip\" \"Development:claude-daemon/showip\")",
+      "Bash(nc:*)",
+      "Bash(powershell.exe -NoProfile -Command \"try { $c = New-Object System.Net.Sockets.TcpClient\\(''192.168.1.93'', 7890\\); $s = $c.GetStream\\(\\); $w = New-Object System.IO.StreamWriter\\($s\\); $r = New-Object System.IO.StreamReader\\($s\\); $w.WriteLine\\(''version''\\); $w.Flush\\(\\); Start-Sleep -Milliseconds 500; while \\($s.DataAvailable\\) { $r.ReadLine\\(\\) }; $c.Close\\(\\) } catch { Write-Host \"\"Error: $_\"\" }\")",
+      "Bash(python:*)",
+      "Bash(ae Copy \"C:\\\\Users\\\\david\\\\source\\\\repos\\\\amiga-dev\\\\claude-amiga\\\\bin\\\\sysinfo\" \"Development:claude-daemon/sysinfo\")",
+      "Bash(ae Copy \"C:\\\\Users\\\\david\\\\source\\\\repos\\\\amiga-dev\\\\claude-amiga\\\\bin\\\\memuse\" \"Development:claude-daemon/memuse\")",
+      "Bash(ae Copy \"C:\\\\Users\\\\david\\\\source\\\\repos\\\\amiga-dev\\\\claude-amiga\\\\bin\\\\memgui\" \"Development:claude-daemon/memgui\")",
+      "Bash(ae List:*)",
+      "Bash(ae Delete \"Development:claude-daemon/memgui\")",
+      "Bash(ae Delete \"Development:claude-daemon/claudedaemon\")",
+      "Bash(cmp:*)"
+    ]
+  }
+}

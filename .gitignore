@@ -1,0 +1,38 @@
+# Build artifacts
+build/
+*.o
+*.a
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.python-version
+venv/
+env/
+
+# IDE/Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS-specific files
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# Amiga screenshots (temporary)
+*.iff
+*.png
+
+# Windows-specific
+*.exe
+*.dll
