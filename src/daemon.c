@@ -40,6 +40,9 @@
 
 /* Globals */
 struct Library *SocketBase = NULL;
+
+/* seconds a client may stay silent in the middle of a request (see main loop) */
+#define RECV_TIMEOUT_S 30
 struct IntuitionBase *IntuitionBase = NULL;
 struct GfxBase *GfxBase = NULL;
 static char path_prefix[256] = DEFAULT_PATH;
@@ -346,9 +349,27 @@ static void handle_upload(int sock, const char *cmd)
             Close(fh);
             DeleteFile((STRPTR)path);
             send_all(sock, "ERROR: Transfer failed\n", 23);
+            print("Upload failed (connection lost or timed out): ");
+            print(path);
+            print("\n");
             return;
         }
-        Write(fh, buffer, chunk);
+        if (Write(fh, buffer, chunk) != chunk) {
+            Close(fh);
+            DeleteFile((STRPTR)path);
+            /* the client is still sending: take the rest so the reply is read in step */
+            remaining -= chunk;
+            while (remaining > 0) {
+                chunk = remaining > 8192 ? 8192 : remaining;
+                if (recv_exact(sock, buffer, chunk) < 0) break;
+                remaining -= chunk;
+            }
+            send_all(sock, "ERROR: Write failed\n", 20);
+            print("Upload failed (write error): ");
+            print(path);
+            print("\n");
+            return;
+        }
         remaining -= chunk;
     }
 
@@ -846,6 +867,16 @@ static void run_network_mode(int port)
         }
 
         print("Client connected\n");
+
+        /* A client that stops sending (e.g. it gave up on a slow UPLOAD) must not
+           leave the daemon waiting in recv() forever: after RECV_TIMEOUT_S
+           without data, recv() fails and the request is dropped. */
+        {
+            struct timeval tv;
+            tv.tv_sec = RECV_TIMEOUT_S;
+            tv.tv_usec = 0;
+            setsockopt(client_sock, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
+        }
         handle_client(client_sock);
         CloseSocket(client_sock);
         print("Client disconnected\n\n");
