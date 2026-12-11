@@ -15,7 +15,7 @@ try:
 except ImportError:
     HAS_PIL = False
 
-DEFAULT_HOST = os.environ.get('AMIGA_HOST', '192.168.1.93')
+DEFAULT_HOST = os.environ.get('AMIGA_HOST', '192.168.1.94')
 DEFAULT_PORT = int(os.environ.get('AMIGA_PORT', '7890'))
 DEFAULT_TIMEOUT = 30
 

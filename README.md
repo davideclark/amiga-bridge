@@ -67,7 +67,7 @@ python amiga_client.py "Development:claude-daemon/myprogram"
 
 | Setting | Value |
 |---------|-------|
-| Amiga IP | `192.168.1.93` |
+| Amiga IP | `192.168.1.94` |
 | Daemon Port | `7890` |
 | Protocol | TCP, line-based (command + newline) |
 
@@ -121,6 +121,11 @@ Usage:
 | `DOWNLOAD <path>` | Download file (returns `OK <size>` then binary) |
 | `DELETE <path>` | Delete a file on the Amiga |
 | `SCREENSHOT <path>` | Capture Workbench screen to IFF ILBM file |
+
+**Timeouts and errors (network mode):**
+- A client may stay silent for at most **30 s** in the middle of a request (`RECV_TIMEOUT_S` in `src/daemon.c`, set with `SO_RCVTIMEO` on each connection). After that the daemon drops the request and goes back to waiting for the next connection. Before this, a client that gave up partway through an `UPLOAD` (for example a Python client timing out on a slow link) left the daemon stuck in `recv()` forever, and it had to be stopped with Ctrl-C (`Break`) and started again.
+- `UPLOAD` replies `ERROR: Transfer failed` if the data stops arriving, and `ERROR: Write failed` if the Amiga cannot write the file (disk full, write-protected, ...). In both cases the partial file is deleted and the reason is printed in the daemon's console.
+- `OK` after an `UPLOAD` means every byte was received and written. It does not prove the data reached the disk intact: on a hard disk with a faulty write path, read the file back (`DOWNLOAD`) or check it with a checksum tool on the Amiga.
 
 ## Compiler Flags
 
@@ -231,7 +236,7 @@ python amiga_client.py -h 192.168.1.100 -p 7890 "version"
 - `Pillow` - Required for PNG conversion (`pip install Pillow`)
 
 Environment variables:
-- `AMIGA_HOST` - Amiga IP address (default: 192.168.1.93)
+- `AMIGA_HOST` - Amiga IP address (default: 192.168.1.94)
 - `AMIGA_PORT` - Daemon port (default: 7890)
 
 ## File Transfer (Amiga Explorer)

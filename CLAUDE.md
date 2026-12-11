@@ -69,11 +69,16 @@ python "C:/Users/david/source/repos/amiga-dev/amiga-bridge/amiga_client.py" "Dev
 |------|-------|
 | Project Path | `C:\Users\david\source\repos\amiga-dev\amiga-bridge` |
 | Compiler | `C:\amiga-gcc\bin\m68k-amigaos-gcc` |
-| Amiga IP | `192.168.1.93` |
+| Amiga IP | `192.168.1.94` |
 | Daemon Port | `7890` |
 | Target CPU | 68000 (use `-mcpu=68000`) |
 | Amiga OS | 3.1 (Kickstart 40.10) |
 | RAM | 3MB (1MB chip + 2MB fast) |
+
+## Daemon behaviour worth knowing
+
+- A client that stops sending for 30 s in the middle of a request is dropped (`RECV_TIMEOUT_S` in `src/daemon.c`). A timed-out `--upload` no longer leaves the daemon hung; if an old build is running, `Break` it and start `bridge -n 7890` again.
+- `UPLOAD` returns `ERROR: Transfer failed` / `ERROR: Write failed` and deletes the partial file. For important files, still verify after uploading (download it back and compare).
 
 ## Common Commands
 
